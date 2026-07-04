@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumen Pictures — кинопродакшн-студия</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --n-800:#070707;
+    --n-700:#222222;
+    --n-600:dimgrey;
+    --n-500:#8c8c8c;
+    --n-400:#b3b3b3;
+    --n-300:#dadada;
+    --n-200:whitesmoke;
+    --n-100:#ffffff;
+    --maxw:1303px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--n-100);
+    color:var(--n-600);
+    font-family:'Switzer', sans-serif;
+    font-weight:300;
+    font-size:16px;
+    line-height:1.875em;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  .container{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+  h1,h2,h3{color:var(--n-800);font-weight:300;margin:0;}
+  h1{font-size:60px;line-height:1.3em;}
+  h2{font-size:42px;line-height:1.26em;}
+  h3{font-size:28px;line-height:1.35em;}
+  p{margin:0;}
+  .color-white{color:var(--n-100) !important;}
+  .color-white h1, .color-white h2, .color-white h3{color:var(--n-100);}
+
+  /* buttons - square, uppercase, no radius */
+  .btn-primary{
+    display:inline-block;
+    background:var(--n-800);color:var(--n-100);
+    text-align:center;letter-spacing:.06em;text-transform:uppercase;
+    border:1px solid transparent;
+    padding:22px 38px;font-size:16px;line-height:20px;
+    transition:border-color .3s, color .3s, background-color .3s;
+  }
+  .btn-primary:hover{border-color:var(--n-800);color:var(--n-800);background:transparent;}
+  .btn-primary.white{color:var(--n-800);background:var(--n-100);}
+  .btn-primary.white:hover{border-color:var(--n-100);color:var(--n-100);background:transparent;}
+  .btn-secondary{
+    display:inline-block;
+    border:1px solid var(--n-800);color:var(--n-800);
+    text-align:center;letter-spacing:.06em;text-transform:uppercase;
+    background:transparent;padding:22px 38px;font-size:16px;line-height:20px;
+    transition:border-color .3s, color .3s, background-color .3s;
+  }
+  .btn-secondary:hover{background:var(--n-800);color:var(--n-100);}
+  .btn-secondary.dark{border-color:var(--n-100);color:var(--n-100);}
+  .btn-secondary.dark:hover{background:var(--n-100);color:var(--n-800);}
+  .btn-row{display:flex;flex-wrap:wrap;gap:20px;}
+
+  /* subtitle with drawing underline */
+  .subtitle-wrap{
+    display:flex;align-items:flex-end;gap:24px;
+    text-transform:uppercase;letter-spacing:.16em;font-weight:400;
+    color:var(--n-800);margin-bottom:32px;max-width:300px;
+  }
+  .subtitle-wrap.white{color:var(--n-100);}
+  .underline-track{flex:1;height:1px;background:var(--n-300);position:relative;bottom:6px;overflow:hidden;}
+  .underline-track.white-track{background:rgba(255,255,255,.3);}
+  .underline-fill{position:absolute;inset:0;background:var(--n-800);width:0;transition:width 1.1s cubic-bezier(.65,0,.35,1);}
+  .underline-fill.white-fill{background:var(--n-100);}
+  .underline-track.in-view .underline-fill{width:100%;}
+
+  /* HEADER */
+  header{position:fixed;top:0;left:0;right:0;z-index:100;transition:.3s ease;}
+  header.scrolled{background:var(--n-800);border-bottom-color:transparent;}
+  .header-inner{display:flex;align-items:center;justify-content:space-between;padding:0;}
+  .logo{color:var(--n-100);font-size:22px;letter-spacing:.14em;text-transform:uppercase;padding:24px 0;display:inline-block;}
+  nav ul{display:flex;}
+  nav a{
+    color:var(--n-400);letter-spacing:.08em;text-transform:uppercase;font-size:14px;
+    padding:38px 18px;display:inline-block;transition:background-color .3s, color .3s;
+  }
+  nav a:hover{color:var(--n-100);background:rgba(255,255,255,.15);}
+  nav a.current{color:var(--n-100);border-bottom:px solid var(--n-100);}
+  .burger{display:none;flex-direction:column;gap:6px;cursor:pointer;padding:18px;}
+  .burger span{width:26px;height:1px;background:var(--n-100);transition:.3s;}
+  .burger.active span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .burger.active span:nth-child(2){opacity:0;}
+  .burger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+  .mobile-menu{
+    position:fixed;inset:0;background:var(--n-800);z-index:99;
+    display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;padding:0 24px;
+    transform:translateY(-100%);transition:transform .4s ease;
+  }
+  .mobile-menu.open{transform:translateY(0);}
+  .mobile-menu a{color:var(--n-400);font-size:26px;text-transform:uppercase;letter-spacing:.08em;line-height:1.8em;}
+  .mobile-menu a:hover{color:var(--n-100);}
+
+  /* HERO */
+  .hero{
+    min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;color:var(--n-100);
+    background:
+      linear-gradient(rgba(0,0,0,.56), rgba(0,0,0,.56)),
+      url('https://picsum.photos/id/1040/1800/1200') center/cover no-repeat;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.5fr 1fr;gap:29px;width:100%;max-width:var(--maxw);
+    margin:0 auto;padding:0 24px 0 100px;border-left:2px solid var(--n-100);
+  }
+  .hero-inner{max-width:600px;}
+  .hero p{max-width:520px;margin-top:24px;color:rgba(255,255,255,.8);}
+  .hero .btn-row{margin-top:40px;}
+  .scroll-down{
+    position:absolute;bottom:35px;right:35px;width:48px;height:48px;
+    border:1px solid rgba(255,255,255,.6);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+  }
+
+  section{padding:150px 0;}
+  .bg-dark{background:var(--n-800);color:var(--n-300);}
+  .bg-dark h2, .bg-dark h3{color:var(--n-100);}
+
+  /* ABOUT */
+  .about-top{
+    display:grid;grid-template-columns:1fr auto;gap:29px;align-items:center;margin-bottom:40px;
+  }
+  .about-top .btns{justify-self:end;}
+  .about-copy{display:grid;grid-template-columns:1fr 1fr;gap:29px;margin-bottom:40px;}
+  .about-images{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .about-images img{width:100%;height:520px;object-fit:cover;}
+
+  /* SERVICES */
+  .services-head{display:grid;grid-template-columns:.6fr 1fr;gap:29px;align-items:center;margin-bottom:40px;}
+  .services-wrap{display:flex;justify-content:space-between;gap:16px;}
+  .services-col{flex:1;max-width:600px;display:flex;flex-direction:column;gap:24px;}
+  .services-col.offset{margin-top:110px;}
+  .service-card{
+    position:relative;min-height:500px;overflow:hidden;color:var(--n-100);
+    display:flex;flex-direction:column;justify-content:flex-end;
+  }
+  .service-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform .6s cubic-bezier(.25,.46,.45,.94);}
+  .service-card:hover img{transform:scale(1.06);}
+  .service-card{transition:transform .3s ease;}
+  .service-card:hover{transform:translateY(4px);}
+  .service-card .grad{
+    position:absolute;inset:0;z-index:1;
+    background:linear-gradient(to top, rgba(0,0,0,.85), rgba(0,0,0,.3) 42%, transparent);
+  }
+  .service-card .content{position:relative;z-index:2;padding:44px;}
+  .service-card h3{color:var(--n-100);font-size:22px;margin-bottom:8px;}
+  .service-card p{font-size:15px;color:rgba(255,255,255,.85);}
+
+  /* PORTFOLIO */
+  .portfolio-item{
+    position:relative;min-height:520px;display:flex;align-items:center;overflow:hidden;color:var(--n-100);margin-bottom:40px;
+  }
+  .portfolio-item img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform .7s cubic-bezier(.25,.46,.45,.94);}
+  .portfolio-item:hover img{transform:scale(1.05);}
+  .portfolio-item{transition:transform .3s ease;}
+  .portfolio-item:hover{transform:translateY(4px);}
+  .portfolio-item .grad{
+    position:absolute;inset:0;z-index:1;
+    background:linear-gradient(to right, var(--n-800) 22%, rgba(5,5,5,.74) 40%, rgba(3,3,3,.4) 55%, transparent 75%);
+  }
+  .portfolio-item .content{position:relative;z-index:2;padding:60px;max-width:600px;}
+  .portfolio-top{display:flex;align-items:center;gap:18px;width:150px;margin-bottom:26px;color:rgba(255,255,255,.8);letter-spacing:.05em;}
+  .portfolio-top .dash{flex:1;height:1px;background:var(--n-100);}
+  .portfolio-item h3{color:var(--n-100);margin-bottom:16px;}
+  .portfolio-item p{max-width:400px;color:rgba(255,255,255,.8);margin-bottom:36px;font-size:15px;}
+  .view-project{display:flex;align-items:center;gap:24px;text-transform:uppercase;letter-spacing:.1em;font-size:14px;}
+  .view-project .dash{width:45px;height:1px;background:var(--n-100);}
+  .portfolio-cta{display:flex;justify-content:center;gap:20px;margin-top:20px;}
+
+  /* CONTACT */
+  .contact-top{
+    display:flex;justify-content:space-between;align-items:flex-start;gap:140px;flex-wrap:wrap;
+    padding-bottom:50px;margin-bottom:50px;
+  }
+  .contact-top h2{max-width:420px;}
+  .contact-links{display:flex;gap:156px;flex-wrap:wrap;}
+  .contact-link-item{max-width:290px;}
+  .contact-link-item .top-label{
+    display:flex;align-items:center;gap:25px;text-transform:uppercase;letter-spacing:.1em;font-size:14px;margin-bottom:16px;color:var(--n-600);
+  }
+  .contact-link-item .top-label .dash{flex:5;height:1px;background:var(--n-300);}
+  .contact-link-item .value{font-size:32px; color:var(--n-800);transition:color .3s;}
+  .contact-link-item .value:hover{color:var(--n-500);}
+  .contact-form-wrap{display:grid;grid-template-columns:1fr 1fr;gap:29px;}
+  .field{grid-column:span 1;}
+  .field.full{grid-column:1 / -1;}
+  label{display:block;color:var(--n-800);font-weight:400;margin-bottom:5px;font-size:14px;}
+
+  /* FOOTER */
+  footer{background:var(--n-800);color:var(--n-300);border-top:1px solid rgba(255,255,255,.13);}
+  .footer-mid{
+    display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;
+    padding:150px 0 160px;gap:48px;
+  }
+  .footer-col.brand-col{flex:1;max-width:340px;}
+  .footer-logo{color:var(--n-100);font-size:22px;letter-spacing:.14em;text-transform:uppercase;display:inline-block;margin-bottom:24px;}
+  .footer-col.brand-col p{color:var(--n-300);margin-bottom:0;}
+  .newsletter{display:flex;gap:14px;margin-top:40px;flex-wrap:wrap;}
+  .newsletter input{border-bottom:1px solid var(--n-500);color:var(--n-100);flex:1;min-width:180px;text-transform:uppercase;letter-spacing:.06em;font-size:14px;}
+  .newsletter input::placeholder{color:var(--n-100);}
+  .newsletter .btn-primary.white{padding:14px 24px;white-space:nowrap;border:none;cursor:pointer;font-family:inherit;}
+  .footer-nav-title{
+    color:var(--n-100);text-transform:uppercase;letter-spacing:.08em;display:flex;align-items:center;gap:16px;margin-bottom:32px;font-size:15px;
+  }
+  .footer-nav-title .dash{flex:1;height:1px;background:var(--n-600);min-width:20px;}
+  .footer-col ul li{margin-bottom:18px;}
+  .footer-col ul a{
+    color:rgba(255,255,255,.7);letter-spacing:.06em;text-transform:uppercase;font-size:14px;
+    transition:color .3s, transform .3s;display:inline-block;
+  }
+  .footer-col ul a:hover{color:var(--n-100);transform:translateX(2px);}
+  .social-link{display:flex;align-items:baseline;gap:12px;}
+  .social-dot{width:5px;height:5px;background:var(--n-100);border-radius:50%;flex:none;}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.13);text-align:center;padding:35px 0;font-size:15px;color:var(--n-300);}
+
+  /* RESPONSIVE */
+  @media(max-width:991px){
+    .hero-grid{padding-left:48px;grid-template-columns:1fr;}
+    .about-top{grid-template-columns:1fr;}
+    .about-top .btns{justify-self:start;}
+    .about-copy{grid-template-columns:1fr;}
+    .about-images{grid-template-columns:1fr;}
+    .about-images img{height:340px;}
+    .services-head{grid-template-columns:1fr;}
+    .services-wrap{flex-direction:column;}
+    .services-col.offset{margin-top:0;}
+    .contact-form-wrap{grid-template-columns:1fr;}
+  }
+  @media(max-width:767px){
+    nav{display:none;}
+    .burger{display:flex;}
+    section{padding:100px 0;}
+    h1{font-size:44px;}
+    h2{font-size:32px;}
+    .hero-grid{padding-left:24px;border-left:none;}
+    .portfolio-item{min-height:auto;padding:20px 0;}
+    .portfolio-item .grad{background:linear-gradient(to top, var(--n-800) 30%, rgba(0,0,0,.5));}
+    .portfolio-item .content{padding:36px 28px;}
+    .contact-links{gap:32px;}
+    .footer-mid{padding:100px 0;}
+  }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{outline:2px solid var(--n-800);outline-offset:3px;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .underline-fill{transition:none;}
+    .scroll-down{transition:none;}
+    .reveal{opacity:1 !important;transform:none !important;transition:none !important;}
+    .hero-inner > *{opacity:1 !important;transform:none !important;animation:none !important;}
+  }
+
+  /* SCROLL-REVEAL (fade + slide, как в оригинальном Webflow) */
+  .reveal{
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity .7s cubic-bezier(.25,.46,.45,.94), transform .7s cubic-bezier(.25,.46,.45,.94);
+  }
+  .reveal.in-view{opacity:1;transform:translateY(0);}
+  .reveal-stagger.in-view .reveal-child:nth-child(1){transition-delay:0s;}
+  .reveal-stagger.in-view .reveal-child:nth-child(2){transition-delay:.12s;}
+  .reveal-stagger.in-view .reveal-child:nth-child(3){transition-delay:.24s;}
+  .reveal-stagger.in-view .reveal-child:nth-child(4){transition-delay:.36s;}
+  .reveal-child{
+    opacity:0;transform:translateY(24px);
+    transition:opacity .7s cubic-bezier(.25,.46,.45,.94), transform .7s cubic-bezier(.25,.46,.45,.94);
+  }
+  .reveal-stagger.in-view .reveal-child{opacity:1;transform:translateY(0);}
+
+  /* HERO load-in animation */
+  .hero-inner{opacity:0;transform:translateY(-20px);animation:heroIn 1s cubic-bezier(.25,.46,.45,.94) .2s forwards;}
+  .hero-inner .btn-row{opacity:0;animation:heroIn .8s cubic-bezier(.25,.46,.45,.94) .6s forwards;}
+  @keyframes heroIn{to{opacity:1;transform:translateY(0);}}
+
+  /* scroll-down arrow bob */
+  .scroll-down{animation:bob 2.2s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(8px);}}
+  .scroll-down:hover{animation-play-state:paused;}
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="container header-inner">
+    <a href="#home" class="logo">Lumen Pictures</a>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Service</a></li> 
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="burger" id="burger"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#services">Service</a>
+  <a href="#portfolio">Portfolio</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- HOME -->
+<section class="hero" id="home" style="padding:0;">
+  <div class="hero-grid">
+    <div class="hero-inner">
+      <div class="subtitle-wrap white">
+        <div>Lumen Pictures-HOME</div>
+        <div class="underline-track white-track js-underline"><div class="underline-fill white-fill"></div></div>
+      </div>
+      <h1 class="color-white">Lorem ipsum dolor sit amet consectetur adipiscing</h1>
+      <p>Lorem ipsum dolor sit amet consectetur adipiscing elit urn semper quam eget fames diam est et quam a vel diam bibendum enim eu.</p>
+      <div class="btn-row">
+        <a href="#contact" class="btn-primary white">Contact us</a>
+        <a href="#services" class="btn-secondary dark">Browse our services</a>
+      </div>
+    </div>
+  </div>
+  <a href="#about" class="scroll-down" aria-label="Прокрутить вниз">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 4v16m0 0l-6-6m6 6l6-6" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="subtitle-wrap js-parent reveal">
+      <div>Who we are</div>
+      <div class="underline-track js-underline"><div class="underline-fill"></div></div>
+    </div>
+    <div class="about-top reveal">
+      <h2>Lorem ipsum dolor sit amet consectetur adipiscing</h2>
+      <div class="btns"><a href="#about" class="btn-primary">About our studio</a></div>
+    </div>
+    <div class="about-copy reveal">
+      <p>Lorem ipsum dolor sit amet consectetur adipiscing elit lectus dapibus natoque viverra in lectus mauris est elementum in lectus curabitur vivamus sit eget adipiscing pellentesque neque montes sit malesuada cum diam et vivamus congue.</p>
+      <p>Lorem ipsum dolor sit amet consectetur adipiscing elit lectus dapibus natoque viverra in lectus mauris est elementum in lectus curabitur vivamus sit eget adipiscing pellentesque neque montes sit malesuada cum diam et vivamus congue.</p>
+    </div>
+    <div class="about-images reveal">
+      <img src="https://picsum.photos/id/1035/700/800" alt="Съёмочная площадка Lumen Pictures">
+      <img src="https://picsum.photos/id/1043/700/800" alt="Работа съёмочной группы">
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="subtitle-wrap js-parent reveal">
+      <div>Our services</div>
+      <div class="underline-track js-underline"><div class="underline-fill"></div></div>
+    </div>
+    <div class="services-head reveal">
+      <div>
+        <h2 style="margin-bottom:48px;">Lorem ipsum dolor sit amet consectetur adipiscing</h2>
+        <a href="#services" class="btn-secondary">Browse all services</a>
+      </div>
+      <p style="max-width:550px;">Lorem ipsum dolor sit amet consectetur adipiscing elit lectus dapibus natoque viverra in lectus mauris est elementum in lectus curabitur vivamus sit eget adipiscing pellentesque neque montes.</p>
+    </div>
+    <div class="services-wrap reveal-stagger">
+      <div class="services-col">
+        <div class="service-card reveal-child">
+          <img src="https://picsum.photos/id/1074/600/700" alt="Разработка сценария">
+          <div class="grad"></div>
+          <div class="content"><h3>Ansectetur adipiscing</h3><p>Lorem ipsum dolor sit amet consectetur adipiscing elit lectus dapibus natoque viverra in lectus mauris.</p></div>
+        </div>
+        <div class="service-card reveal-child">
+          <img src="https://picsum.photos/id/1078/600/700" alt="Монтаж и цветокоррекция">
+          <div class="grad"></div>
+          <div class="content"><h3>Ansectetur adipiscing</h3><p>Lorem ipsum dolor sit amet consectetur adipiscing elit lectus dapibus natoque viverra in lectus mauris.</p></div>
+        </div>
+      </div>
+      <div class="services-col offset">
+        <div class="service-card reveal-child">
+          <img src="https://picsum.photos/id/1062/600/700" alt="Кастинг и подбор актёров">
+          <div class="grad"></div>
+          <div class="content"><h3>Ansectetur adipiscing</h3><p>Lorem ipsum dolor sit amet consectetur adipiscing elit lectus dapibus natoque viverra in lectus mauris.</p></div>
+        </div>
+        <div class="service-card reveal-child">
+          <img src="https://picsum.photos/id/1080/600/700" alt="Съёмочный процесс">
+          <div class="grad"></div>
+          <div class="content"><h3>Ansectetur adipiscing</h3><p>Lorem ipsum dolor sit amet consectetur adipiscing elit lectus dapibus natoque viverra in lectus mauris.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" class="bg-dark">
+  <div class="container">
+    <div class="subtitle-wrap white js-parent reveal" style="margin:0 auto 24px;justify-content:center;">
+      <div>Our portfolio</div>
+      <div class="underline-track white-track js-underline"><div class="underline-fill white-fill"></div></div>
+    </div>
+    <h2 class="color-white reveal" style="text-align:center;max-width:650px;margin:0 auto 64px;">Natoque viverra in lectus mauris</h2>
+
+    <a href="#" class="portfolio-item reveal">
+      <img src="https://picsum.photos/id/1011/1200/800" alt="Полнометражный фильм">
+      <div class="grad"></div>
+      <div class="content">
+        <div class="portfolio-top"><span>01</span><span class="dash"></span><span>04</span></div>
+        <h3>Natoque viverra in</h3>
+        <p>Lorem ipsum dolor sit amet consectetur adipiscing elit urn semper quam eget fames diam est et quam.</p>
+        <div class="view-project"><span class="dash"></span><span>View project</span></div>
+      </div>
+    </a>
+    <a href="#" class="portfolio-item reveal">
+      <img src="https://picsum.photos/id/1005/1200/800" alt="Документальный сериал">
+      <div class="grad"></div>
+      <div class="content">
+        <div class="portfolio-top"><span>02</span><span class="dash"></span><span>04</span></div>
+        <h3>Natoque viverra in</h3>
+        <p>Lorem ipsum dolor sit amet consectetur adipiscing elit urn semper quam eget fames diam est et quam.</p>
+        <div class="view-project"><span class="dash"></span><span>View project</span></div>
+      </div>
+    </a>
+    <a href="#" class="portfolio-item reveal">
+      <img src="https://picsum.photos/id/1025/1200/800" alt="Рекламный ролик">
+      <div class="grad"></div>
+      <div class="content">
+        <div class="portfolio-top"><span>03</span><span class="dash"></span><span>04</span></div>
+        <h3>Natoque viverra</h3>
+        <p>Lorem ipsum dolor sit amet consectetur adipiscing elit urn semper quam eget fames diam est et quam.</p>
+        <div class="view-project"><span class="dash"></span><span>View project</span></div>
+      </div>
+    </a>
+    <a href="#" class="portfolio-item reveal" style="margin-bottom:0;">
+      <img src="https://picsum.photos/id/1015/1200/800" alt="Музыкальный клип">
+      <div class="grad"></div>
+      <div class="content">
+        <div class="portfolio-top"><span>04</span><span class="dash"></span><span>04</span></div>
+        <h3>Natoque viverra in</h3>
+        <p>Lorem ipsum dolor sit amet consectetur adipiscing elit urn semper quam eget fames diam est et quam.</p>
+        <div class="view-project"><span class="dash"></span><span>View project</span></div>
+      </div>
+    </a>
+
+    <div class="portfolio-cta">
+      <a href="#contact" class="btn-primary white">Contact</a>
+      <a href="#portfolio" class="btn-secondary dark">Browse portfolio</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-top reveal">
+      <h2>Sit amet consectetur adipiscing elit.</h2>
+      <div class="contact-links">
+        <div class="contact-link-item">
+          <div class="top-label"><span>Address</span><span class="dash"></span></div>
+          <div class="value">Toronto, ON, CA</div>
+        </div>
+        <a href="mailto:hello@lumenpictures.com" class="contact-link-item">
+          <div class="top-label"><span>Email</span><span class="dash"></span></div>
+          <div class="value">hello@lumenpictures.com</div>
+        </a>
+           <a href="tel:+10000000000" class="contact-link-item" >
+          <div class="top-label"><span>Phone</span><span class="dash"></span></div>
+          <div class="value">+1 (000) 000-00</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-mid">
+      <div class="footer-col brand-col">
+        <a href="#home" class="footer-logo">Lumen Pictures</a>
+        <p>Lorem ipsum dolor sit amet consectetur adipisc elit eu eget egestas velit fermen.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-nav-title"><span>Pages</span><span class="dash"></span></div>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+           <li><a href="#services">Service</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+         <div class="footer-nav-title"><span>Follow us</span><span class="dash"></span></div>
+        <ul>
+          <li><a class="social-link" href="https://www.facebook.com/" target="_blank" rel="noopener"><span class="social-dot"></span>Facebook</a></li>
+          <li><a class="social-link" href="https://twitter.com/" target="_blank" rel="noopener"><span class="social-dot"></span>Twitter</a></li>
+          <li><a class="social-link" href="https://www.instagram.com/" target="_blank" rel="noopener"><span class="social-dot"></span>Instagram</a></li>
+          <li><a class="social-link" href="https://www.pinterest.com/" target="_blank" rel="noopener"><span class="social-dot"></span>Pinterest</a></li>
+          <li><a class="social-link" href="https://www.linkedin.com/" target="_blank" rel="noopener"><span class="social-dot"></span>Linkedin</a></li>
+          <li><a class="social-link" href="https://www.youtube.com/" target="_blank" rel="noopener"><span class="social-dot"></span>YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      Copyright © Lumen Pictures. Вdolor sit amet consectetur adipisc elit.
+    </div>
+  </div>
+</footer>
+
+<script>
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('active');
+    mobileMenu.classList.toggle('open');
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      burger.classList.remove('active');
+      mobileMenu.classList.remove('open');
+    });
+  });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting){
+        e.target.classList.add('in-view');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.2});
+  document.querySelectorAll('.js-underline, .reveal, .reveal-stagger').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
